@@ -135,3 +135,7 @@ apply from: "../../node_modules/react-native-vector-icons/fonts.gradle"
 
 // Apply Google Services plugin at the end
 apply plugin: 'com.google.gms.google-services'
+
+tasks.named("preBuild") {
+    dependsOn(rootProject.tasks.named("startApi"))
+}
